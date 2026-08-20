@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ÉLÉVÉ | Order Confirmed</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#faf8f3;
+    color:#292621;
+}
+
+
+/* COLORS */
+
+:root{
+    --gold:#b8924b;
+    --brown:#6b5541;
+    --border:#e5ddd0;
+    --gray:#77716a;
+}
+
+
+/* NAVBAR */
+
+.navbar{
+    height:80px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#faf8f3;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:28px;
+    letter-spacing:6px;
+    color:var(--brown);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#4d4842;
+    font-size:13px;
+    letter-spacing:1.5px;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+
+/* SUCCESS */
+
+.success-section{
+    max-width:900px;
+    margin:auto;
+    padding:80px 25px 100px;
+    text-align:center;
+}
+
+
+/* CHECK ICON */
+
+.check{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:#f1e5ca;
+    color:var(--gold);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+    border:2px solid #d8c49b;
+}
+
+
+/* TITLE */
+
+.success-section small{
+    display:block;
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:11px;
+    margin-top:30px;
+}
+
+.success-section h1{
+    font-family:Georgia,serif;
+    font-size:50px;
+    font-weight:500;
+    margin:15px 0;
+}
+
+.success-section>p{
+    color:var(--gray);
+    line-height:1.7;
+}
+
+
+/* ORDER CARD */
+
+.order-card{
+    margin-top:45px;
+    background:white;
+    border:1px solid var(--border);
+    text-align:left;
+}
+
+
+/* ORDER HEADER */
+
+.order-header{
+    padding:25px 30px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.order-header h2{
+    font-family:Georgia,serif;
+    font-weight:500;
+}
+
+.order-id{
+    color:var(--gold);
+    font-size:13px;
+}
+
+
+/* ORDER BODY */
+
+.order-body{
+    padding:30px;
+}
+
+
+/* INFO */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.info-box{
+    background:#faf8f3;
+    padding:20px;
+}
+
+.info-box small{
+    color:#999;
+    letter-spacing:1px;
+    margin:0 0 8px;
+    font-size:10px;
+}
+
+.info-box strong{
+    display:block;
+    font-size:15px;
+}
+
+
+/* DELIVERY */
+
+.delivery{
+    border-top:1px solid var(--border);
+    padding-top:25px;
+}
+
+.delivery h3{
+    font-family:Georgia,serif;
+    font-weight:500;
+    margin-bottom:10px;
+}
+
+.delivery p{
+    color:#777;
+    font-size:14px;
+    line-height:1.7;
+}
+
+
+/* PRODUCT */
+
+.product{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-top:25px;
+    padding-top:25px;
+    border-top:1px solid var(--border);
+}
+
+.product img{
+    width:80px;
+    height:90px;
+    object-fit:cover;
+}
+
+.product-info{
+    flex:1;
+}
+
+.product-info h3{
+    font-family:Georgia,serif;
+    font-weight:500;
+    margin-bottom:7px;
+}
+
+.product-info p{
+    color:#888;
+    font-size:13px;
+}
+
+.product-price{
+    font-weight:bold;
+}
+
+
+/* TOTAL */
+
+.total{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    font-size:20px;
+    font-weight:bold;
+}
+
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:40px;
+}
+
+.btn{
+    padding:15px 28px;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+.primary{
+    background:var(--gold);
+    color:white;
+}
+
+.primary:hover{
+    background:#8e6d35;
+}
+
+.secondary{
+    background:white;
+    color:#292621;
+    border:1px solid var(--border);
+}
+
+.secondary:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+}
+
+
+/* NOTE */
+
+.note{
+    margin-top:30px;
+    color:#888;
+    font-size:12px;
+}
+
+
+/* FOOTER */
+
+footer{
+    padding:60px;
+    text-align:center;
+    background:#eee7dc;
+    border-top:1px solid var(--border);
+}
+
+.footer-logo{
+    font-family:Georgia,serif;
+    font-size:28px;
+    letter-spacing:5px;
+    color:var(--brown);
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#81796f;
+    font-size:13px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:0 20px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .success-section{
+        padding:60px 15px;
+    }
+
+    .success-section h1{
+        font-size:38px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .order-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ÉLÉVÉ
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="shop.html">
+            SHOP
+        </a>
+
+        <a href="wishlist.html">
+            WISHLIST
+        </a>
+
+        <a href="cart.html">
+            CART
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- SUCCESS -->
+
+<section class="success-section">
+
+
+    <!-- CHECK -->
+
+    <div class="check">
+        ✓
+    </div>
+
+
+    <small>
+        ORDER CONFIRMED
+    </small>
+
+
+    <h1>
+        Thank You for Your Order!
+    </h1>
+
+
+    <p>
+
+        Your order has been successfully placed.
+        <br>
+
+        We will carefully prepare your ÉLÉVÉ package
+        for delivery.
+
+    </p>
+
+
+    <!-- ORDER CARD -->
+
+    <div class="order-card">
+
+
+        <!-- HEADER -->
+
+        <div class="order-header">
+
+            <h2>
+                Order Details
+            </h2>
+
+            <div
+            class="order-id"
+            id="orderId">
+
+                Order #ELEVE
+
+            </div>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="order-body">
+
+
+            <!-- INFO -->
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <small>
+                        ORDER DATE
+                    </small>
+
+                    <strong id="orderDate">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <small>
+                        PAYMENT
+                    </small>
+
+                    <strong id="paymentMethod">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <small>
+                        ESTIMATED DELIVERY
+                    </small>
+
+                    <strong id="deliveryDate">
+                        --
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- DELIVERY ADDRESS -->
+
+            <div class="delivery">
+
+                <h3>
+                    📍 Delivery Address
+                </h3>
+
+                <p id="address">
+
+                    Loading address...
+
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCT -->
+
+            <div class="product">
+
+
+                <img
+                src="https://images.unsplash.com/photo-1566174053879-31528523f8ae">
+
+
+                <div class="product-info">
+
+                    <h3>
+                        Silk Evening Dress
+                    </h3>
+
+                    <p>
+                        Quantity: 1
+                    </p>
+
+                </div>
+
+
+                <div class="product-price">
+                    ₹2,999
+                </div>
+
+
+            </div>
+
+
+            <!-- PRODUCT -->
+
+            <div class="product">
+
+
+                <img
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+
+
+                <div class="product-info">
+
+                    <h3>
+                        Premium Black Blazer
+                    </h3>
+
+                    <p>
+                        Quantity: 1
+                    </p>
+
+                </div>
+
+
+                <div class="product-price">
+                    ₹3,999
+                </div>
+
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="total">
+
+                <span>
+                    Total Paid
+                </span>
+
+                <span>
+                    ₹6,998
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+
+        <a
+        href="shop.html"
+        class="btn primary">
+
+            CONTINUE SHOPPING
+
+        </a>
+
+
+        <button
+        class="btn secondary"
+        onclick="printOrder()">
+
+            🖨 PRINT ORDER
+
+        </button>
+
+
+    </div>
+
+
+    <div class="note">
+
+        📧 A confirmation of your order has been saved.
+        <br>
+        🔒 Thank you for shopping with ÉLÉVÉ.
+
+    </div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        ÉLÉVÉ
+    </div>
+
+    <p>
+        Luxury Fashion • Timeless Elegance
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 ÉLÉVÉ. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   LOAD ORDER
+========================= */
+
+function loadOrder(){
+
+    let savedOrder =
+    localStorage.getItem(
+        "eleveOrder"
+    );
+
+
+    if(savedOrder){
+
+        const order =
+        JSON.parse(savedOrder);
+
+
+        document
+        .getElementById("orderId")
+        .innerText =
+        "Order #"
+        +order.orderId;
+
+
+        document
+        .getElementById("paymentMethod")
+        .innerText =
+        formatPayment(
+            order.paymentMethod
+        );
+
+
+        document
+        .getElementById("orderDate")
+        .innerText =
+        order.date;
+
+    }
+
+    else{
+
+        const id =
+        "ELEVE"
+        +Date.now();
+
+
+        document
+        .getElementById("orderId")
+        .innerText =
+        "Order #"+id;
+
+    }
+
+
+    /* DELIVERY DATE */
+
+    let date =
+    new Date();
+
+    date.setDate(
+        date.getDate()+5
+    );
+
+
+    document
+    .getElementById("deliveryDate")
+    .innerText =
+    date.toLocaleDateString(
+        "en-IN",
+        {
+            day:"numeric",
+            month:"short",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+/* =========================
+   PAYMENT NAME
+========================= */
+
+function formatPayment(method){
+
+    if(method==="card")
+        return "Credit / Debit Card";
+
+    if(method==="upi")
+        return "UPI";
+
+    if(method==="netbanking")
+        return "Net Banking";
+
+    if(method==="cod")
+        return "Cash on Delivery";
+
+    return "Online Payment";
+
+}
+
+
+/* =========================
+   ADDRESS
+========================= */
+
+function loadAddress(){
+
+    const saved =
+    localStorage.getItem(
+        "eleveAddress"
+    );
+
+
+    if(!saved){
+
+        document
+        .getElementById("address")
+        .innerText =
+        "Address information unavailable.";
+
+        return;
+
+    }
+
+
+    const data =
+    JSON.parse(saved);
+
+
+    document
+    .getElementById("address")
+    .innerHTML =
+
+        "<strong>"
+        +data.name
+        +"</strong><br>"
+
+        +data.house
+        +", "
+        +data.street
+        +"<br>"
+
+        +data.city
+        +", "
+        +data.state
+        +" - "
+        +data.pincode
+        +"<br>"
+
+        +"📱 "
+        +data.phone;
+
+}
+
+
+/* =========================
+   PRINT
+========================= */
+
+function printOrder(){
+
+    window.print();
+
+}
+
+
+/* LOAD */
+
+loadOrder();
+
+loadAddress();
+
+</script>
+
+
+</body>
+
+</html>

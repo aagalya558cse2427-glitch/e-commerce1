@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ÉLÉVÉ | Delivery Address</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#faf8f3;
+    color:#292621;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --gold:#b8924b;
+    --brown:#6b5541;
+    --border:#e5ddd0;
+    --gray:#77716a;
+    --white:#fff;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    height:80px;
+
+    padding:0 7%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:#faf8f3;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+.logo{
+
+    font-family:Georgia,serif;
+
+    font-size:28px;
+
+    letter-spacing:6px;
+
+    color:var(--brown);
+
+}
+
+
+.nav-links{
+
+    display:flex;
+
+    gap:30px;
+
+}
+
+
+.nav-links a{
+
+    color:#4d4842;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    letter-spacing:1.5px;
+
+}
+
+
+.nav-links a:hover{
+
+    color:var(--gold);
+
+}
+
+
+/* =========================
+   CHECKOUT STEPS
+========================= */
+
+.steps{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:30px 20px;
+
+    background:#f3eee5;
+
+}
+
+
+.step{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#999;
+
+    font-size:12px;
+
+}
+
+
+.step.active{
+
+    color:var(--gold);
+
+    font-weight:bold;
+
+}
+
+
+.circle{
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border:1px solid #ccc;
+
+}
+
+
+.step.active .circle{
+
+    background:var(--gold);
+
+    color:white;
+
+    border-color:var(--gold);
+
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:60px 25px 100px;
+
+}
+
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+
+.page-title small{
+
+    color:var(--gold);
+
+    letter-spacing:4px;
+
+    font-size:11px;
+
+}
+
+
+.page-title h1{
+
+    font-family:Georgia,serif;
+
+    font-size:45px;
+
+    font-weight:500;
+
+    margin:15px 0;
+
+}
+
+
+.page-title p{
+
+    color:var(--gray);
+
+}
+
+
+/* =========================
+   CHECKOUT GRID
+========================= */
+
+.checkout-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1.6fr 1fr;
+
+    gap:35px;
+
+}
+
+
+/* =========================
+   FORM CARD
+========================= */
+
+.form-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    padding:35px;
+
+}
+
+
+.form-card h2{
+
+    font-family:Georgia,serif;
+
+    font-weight:500;
+
+    font-size:25px;
+
+    margin-bottom:30px;
+
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+}
+
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+
+.form-group label{
+
+    display:block;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+    letter-spacing:.5px;
+
+}
+
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+    background:#fff;
+
+    font-size:14px;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:var(--gold);
+
+}
+
+
+/* ADDRESS TYPE */
+
+.address-type{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+.address-type label{
+
+    flex:1;
+
+}
+
+
+.address-type input{
+
+    display:none;
+
+}
+
+
+.address-box{
+
+    display:block;
+
+    padding:14px;
+
+    text-align:center;
+
+    border:1px solid var(--border);
+
+    cursor:pointer;
+
+}
+
+
+.address-type input:checked
++ .address-box{
+
+    border-color:var(--gold);
+
+    background:#faf5e9;
+
+    color:var(--gold);
+
+}
+
+
+/* =========================
+   DELIVERY
+========================= */
+
+.delivery-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    padding:30px;
+
+    margin-top:25px;
+
+}
+
+
+.delivery-card h2{
+
+    font-family:Georgia,serif;
+
+    font-size:23px;
+
+    font-weight:500;
+
+    margin-bottom:20px;
+
+}
+
+
+.delivery-option{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:18px;
+
+    border:1px solid var(--border);
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+
+}
+
+
+.delivery-option:hover{
+
+    border-color:var(--gold);
+
+}
+
+
+.delivery-option input{
+
+    accent-color:var(--gold);
+
+}
+
+
+.delivery-info{
+
+    flex:1;
+
+}
+
+
+.delivery-info strong{
+
+    display:block;
+
+    margin-bottom:5px;
+
+}
+
+
+.delivery-info span{
+
+    color:#888;
+
+    font-size:12px;
+
+}
+
+
+.delivery-price{
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    padding:30px;
+
+    height:max-content;
+
+    position:sticky;
+
+    top:25px;
+
+}
+
+
+.summary h2{
+
+    font-family:Georgia,serif;
+
+    font-weight:500;
+
+    font-size:25px;
+
+    margin-bottom:25px;
+
+}
+
+
+.product{
+
+    display:flex;
+
+    gap:15px;
+
+    padding-bottom:20px;
+
+    margin-bottom:20px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+.product img{
+
+    width:70px;
+
+    height:80px;
+
+    object-fit:cover;
+
+}
+
+
+.product-info{
+
+    flex:1;
+
+}
+
+
+.product-info h3{
+
+    font-family:Georgia,serif;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    margin-bottom:6px;
+
+}
+
+
+.product-info p{
+
+    color:#888;
+
+    font-size:12px;
+
+}
+
+
+.product-price{
+
+    font-weight:bold;
+
+}
+
+
+/* SUMMARY ROW */
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:16px;
+
+    color:#666;
+
+}
+
+
+.total{
+
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#292621;
+
+}
+
+
+/* BUTTON */
+
+.continue-btn{
+
+    width:100%;
+
+    padding:17px;
+
+    margin-top:20px;
+
+    background:var(--gold);
+
+    border:none;
+
+    color:white;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+}
+
+
+.continue-btn:hover{
+
+    background:#8e6d35;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    padding:60px;
+
+    text-align:center;
+
+    background:#eee7dc;
+
+    border-top:1px solid var(--border);
+
+}
+
+
+.footer-logo{
+
+    font-family:Georgia,serif;
+
+    font-size:28px;
+
+    letter-spacing:5px;
+
+    color:var(--brown);
+
+    margin-bottom:15px;
+
+}
+
+
+footer p{
+
+    color:#81796f;
+
+    font-size:13px;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:850px){
+
+    .nav-links{
+
+        display:none;
+
+    }
+
+    .checkout-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary{
+
+        position:static;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .navbar{
+
+        padding:0 20px;
+
+    }
+
+    .page{
+
+        padding:40px 15px 70px;
+
+    }
+
+    .form-row{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .form-card{
+
+        padding:25px;
+
+    }
+
+    .steps{
+
+        gap:7px;
+
+    }
+
+    .step span{
+
+        display:none;
+
+    }
+
+    .page-title h1{
+
+        font-size:38px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+    <div class="logo">
+
+        ÉLÉVÉ
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="shop.html">
+            SHOP
+        </a>
+
+        <a href="wishlist.html">
+            WISHLIST
+        </a>
+
+        <a href="cart.html">
+            CART
+        </a>
+
+    </nav>
+
+
+</header>
+
+
+<!-- =========================
+     CHECKOUT STEPS
+========================= -->
+
+<div class="steps">
+
+
+    <div class="step active">
+
+        <div class="circle">
+            1
+        </div>
+
+        <span>
+            Address
+        </span>
+
+    </div>
+
+
+    <div>
+        ─────
+    </div>
+
+
+    <div class="step">
+
+        <div class="circle">
+            2
+        </div>
+
+        <span>
+            Payment
+        </span>
+
+    </div>
+
+
+    <div>
+        ─────
+    </div>
+
+
+    <div class="step">
+
+        <div class="circle">
+            3
+        </div>
+
+        <span>
+            Confirmation
+        </span>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     PAGE
+========================= -->
+
+<main class="page">
+
+
+    <div class="page-title">
+
+        <small>
+            CHECKOUT
+        </small>
+
+        <h1>
+            Delivery Address
+        </h1>
+
+        <p>
+            Where should we deliver your order?
+        </p>
+
+    </div>
+
+
+    <div class="checkout-grid">
+
+
+        <!-- =====================
+             LEFT
+        ====================== -->
+
+        <div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="form-card">
+
+
+                <h2>
+                    Contact & Address
+                </h2>
+
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            FULL NAME *
+                        </label>
+
+                        <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            MOBILE NUMBER *
+                        </label>
+
+                        <input
+                        type="tel"
+                        id="phone"
+                        placeholder="10 digit mobile number"
+                        maxlength="10">
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        HOUSE / FLAT / BUILDING *
+                    </label>
+
+                    <input
+                    type="text"
+                    id="house"
+                    placeholder="House no., Flat no. or Building name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        STREET / AREA *
+                    </label>
+
+                    <input
+                    type="text"
+                    id="street"
+                    placeholder="Street, Area or Locality">
+
+                </div>
+
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            CITY *
+                        </label>
+
+                        <input
+                        type="text"
+                        id="city"
+                        placeholder="City">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            PINCODE *
+                        </label>
+
+                        <input
+                        type="text"
+                        id="pincode"
+                        placeholder="6 digit pincode"
+                        maxlength="6">
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        STATE *
+                    </label>
+
+                    <select id="state">
+
+                        <option value="">
+                            Select State
+                        </option>
+
+                        <option>
+                            Tamil Nadu
+                        </option>
+
+                        <option>
+                            Kerala
+                        </option>
+
+                        <option>
+                            Karnataka
+                        </option>
+
+                        <option>
+                            Andhra Pradesh
+                        </option>
+
+                        <option>
+                            Telangana
+                        </option>
+
+                        <option>
+                            Maharashtra
+                        </option>
+
+                        <option>
+                            Delhi
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ADDRESS TYPE -->
+
+                <div class="form-group">
+
+                    <label>
+                        ADDRESS TYPE
+                    </label>
+
+
+                    <div class="address-type">
+
+
+                        <label>
+
+                            <input
+                            type="radio"
+                            name="addressType"
+                            value="Home"
+                            checked>
+
+                            <span class="address-box">
+                                🏠 Home
+                            </span>
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                            type="radio"
+                            name="addressType"
+                            value="Work">
+
+                            <span class="address-box">
+                                🏢 Work
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- DELIVERY -->
+
+            <div class="delivery-card">
+
+
+                <h2>
+                    Delivery Method
+                </h2>
+
+
+                <label class="delivery-option">
+
+
+                    <input
+                    type="radio"
+                    name="delivery"
+                    value="0"
+                    checked
+                    onchange="updateDelivery()">
+
+
+                    <div class="delivery-info">
+
+                        <strong>
+                            Standard Delivery
+                        </strong>
+
+                        <span>
+                            Delivery in 4–6 business days
+                        </span>
+
+                    </div>
+
+
+                    <div class="delivery-price">
+                        FREE
+                    </div>
+
+
+                </label>
+
+
+                <label class="delivery-option">
+
+
+                    <input
+                    type="radio"
+                    name="delivery"
+                    value="149"
+                    onchange="updateDelivery()">
+
+
+                    <div class="delivery-info">
+
+                        <strong>
+                            Express Delivery
+                        </strong>
+
+                        <span>
+                            Delivery in 1–2 business days
+                        </span>
+
+                    </div>
+
+
+                    <div class="delivery-price">
+                        ₹149
+                    </div>
+
+
+                </label>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================
+             RIGHT SUMMARY
+        ====================== -->
+
+        <div class="summary">
+
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div class="product">
+
+
+                <img
+                src="https://images.unsplash.com/photo-1566174053879-31528523f8ae">
+
+
+                <div class="product-info">
+
+                    <h3>
+                        Silk Evening Dress
+                    </h3>
+
+                    <p>
+                        Qty: 1
+                    </p>
+
+                </div>
+
+
+                <div class="product-price">
+                    ₹2,999
+                </div>
+
+
+            </div>
+
+
+            <div class="product">
+
+
+                <img
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+
+
+                <div class="product-info">
+
+                    <h3>
+                        Premium Black Blazer
+                    </h3>
+
+                    <p>
+                        Qty: 1
+                    </p>
+
+                </div>
+
+
+                <div class="product-price">
+                    ₹3,999
+                </div>
+
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span>
+                    ₹6,998
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Discount
+                </span>
+
+                <span>
+                    - ₹0
+                </span>
+
+            </div>
+
+
+            <div
+            class="summary-row"
+            id="deliveryRow">
+
+                <span>
+                    Delivery
+                </span>
+
+                <span id="deliveryPrice">
+                    FREE
+                </span>
+
+            </div>
+
+
+            <div class="summary-row total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="total">
+                    ₹6,998
+                </span>
+
+            </div>
+
+
+            <button
+            class="continue-btn"
+            onclick="continuePayment()">
+
+                CONTINUE TO PAYMENT →
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    <div class="footer-logo">
+        ÉLÉVÉ
+    </div>
+
+
+    <p>
+        Luxury Fashion • Timeless Elegance
+    </p>
+
+
+    <br>
+
+
+    <p>
+        🔒 Secure Checkout
+    </p>
+
+
+</footer>
+
+
+<script>
+
+/* =========================
+   DELIVERY
+========================= */
+
+function updateDelivery(){
+
+    let selected =
+    document.querySelector(
+        'input[name="delivery"]:checked'
+    ).value;
+
+
+    let delivery =
+    Number(selected);
+
+
+    document
+    .getElementById("deliveryPrice")
+    .innerText =
+    delivery === 0
+    ? "FREE"
+    : "₹"+delivery;
+
+
+    let subtotal = 6998;
+
+    let total =
+    subtotal + delivery;
+
+
+    document
+    .getElementById("total")
+    .innerText =
+    "₹"+total;
+
+}
+
+
+/* =========================
+   VALIDATION
+========================= */
+
+function continuePayment(){
+
+    let name =
+    document.getElementById("name").value.trim();
+
+
+    let phone =
+    document.getElementById("phone").value.trim();
+
+
+    let house =
+    document.getElementById("house").value.trim();
+
+
+    let street =
+    document.getElementById("street").value.trim();
+
+
+    let city =
+    document.getElementById("city").value.trim();
+
+
+    let pincode =
+    document.getElementById("pincode").value.trim();
+
+
+    let state =
+    document.getElementById("state").value;
+
+
+    if(
+        name === "" ||
+        phone === "" ||
+        house === "" ||
+        street === "" ||
+        city === "" ||
+        pincode === "" ||
+        state === ""
+    ){
+
+        alert(
+            "⚠️ Please fill all required fields."
+        );
+
+        return;
+
+    }
+
+
+    if(!/^[0-9]{10}$/.test(phone)){
+
+        alert(
+            "⚠️ Enter a valid 10-digit mobile number."
+        );
+
+        return;
+
+    }
+
+
+    if(!/^[0-9]{6}$/.test(pincode)){
+
+        alert(
+            "⚠️ Enter a valid 6-digit pincode."
+        );
+
+        return;
+
+    }
+
+
+    /* SAVE ADDRESS */
+
+    const address = {
+
+        name:name,
+
+        phone:phone,
+
+        house:house,
+
+        street:street,
+
+        city:city,
+
+        pincode:pincode,
+
+        state:state,
+
+        type:
+        document.querySelector(
+            'input[name="addressType"]:checked'
+        ).value
+
+    };
+
+
+    localStorage.setItem(
+        "eleveAddress",
+        JSON.stringify(address)
+    );
+
+
+    alert(
+        "✓ Address saved successfully!"
+    );
+
+
+    /* NEXT PAGE */
+
+    window.location.href =
+    "payment.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

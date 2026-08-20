@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ÉLÉVÉ | Shopping Cart</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#faf8f3;
+    color:#292621;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --gold:#b8924b;
+    --brown:#6b5541;
+    --cream:#faf8f3;
+    --white:#fff;
+    --gray:#77716a;
+    --border:#e5ddd0;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    height:80px;
+
+    padding:0 7%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:rgba(250,248,243,.96);
+
+    border-bottom:1px solid var(--border);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+
+.logo{
+
+    font-family:Georgia,serif;
+
+    font-size:28px;
+
+    letter-spacing:6px;
+
+    color:var(--brown);
+
+}
+
+
+.nav-links{
+
+    display:flex;
+
+    gap:30px;
+
+}
+
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:#4d4842;
+
+    font-size:13px;
+
+    letter-spacing:1.5px;
+
+}
+
+
+.nav-links a:hover{
+
+    color:var(--gold);
+
+}
+
+
+.nav-icons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+.icon{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    cursor:pointer;
+
+}
+
+
+.icon:hover{
+
+    color:var(--gold);
+
+    border-color:var(--gold);
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    text-align:center;
+
+    padding:80px 20px 60px;
+
+    background:#f3eee5;
+
+}
+
+
+.header small{
+
+    color:var(--gold);
+
+    letter-spacing:5px;
+
+    font-size:11px;
+
+}
+
+
+.header h1{
+
+    font-family:Georgia,serif;
+
+    font-size:50px;
+
+    font-weight:500;
+
+    margin:18px 0;
+
+}
+
+
+.header p{
+
+    color:var(--gray);
+
+}
+
+
+/* =========================
+   CART SECTION
+========================= */
+
+.cart-section{
+
+    padding:70px 7%;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:35px;
+
+}
+
+
+/* =========================
+   CART ITEMS
+========================= */
+
+.cart-items{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+}
+
+
+.cart-title{
+
+    padding:22px;
+
+    border-bottom:1px solid var(--border);
+
+    font-family:Georgia,serif;
+
+    font-size:22px;
+
+}
+
+
+.cart-item{
+
+    display:grid;
+
+    grid-template-columns:110px 1fr auto;
+
+    gap:20px;
+
+    align-items:center;
+
+    padding:22px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+.cart-image{
+
+    width:110px;
+
+    height:130px;
+
+    object-fit:cover;
+
+}
+
+
+.item-info h3{
+
+    font-family:Georgia,serif;
+
+    font-size:19px;
+
+    font-weight:500;
+
+    margin-bottom:8px;
+
+}
+
+
+.item-category{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:8px;
+
+}
+
+
+.item-price{
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =========================
+   QUANTITY
+========================= */
+
+.quantity{
+
+    display:flex;
+
+    width:120px;
+
+    height:38px;
+
+    border:1px solid var(--border);
+
+}
+
+
+.quantity button{
+
+    width:38px;
+
+    border:none;
+
+    background:#fff;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+}
+
+
+.quantity span{
+
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* REMOVE */
+
+.remove{
+
+    margin-top:12px;
+
+    border:none;
+
+    background:none;
+
+    color:#999;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+}
+
+
+.remove:hover{
+
+    color:#b04b4b;
+
+}
+
+
+/* TOTAL */
+
+.item-total{
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    padding:28px;
+
+    height:max-content;
+
+    position:sticky;
+
+    top:100px;
+
+}
+
+
+.summary h2{
+
+    font-family:Georgia,serif;
+
+    font-size:25px;
+
+    font-weight:500;
+
+    margin-bottom:25px;
+
+}
+
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+    color:#666;
+
+}
+
+
+.summary-row.total{
+
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+
+    color:#292621;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   COUPON
+========================= */
+
+.coupon{
+
+    display:flex;
+
+    margin:25px 0;
+
+}
+
+
+.coupon input{
+
+    width:100%;
+
+    padding:13px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+}
+
+
+.coupon button{
+
+    padding:0 18px;
+
+    background:#292621;
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+.coupon button:hover{
+
+    background:var(--gold);
+
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+.checkout{
+
+    width:100%;
+
+    padding:16px;
+
+    background:var(--gold);
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    margin-top:10px;
+
+}
+
+
+.checkout:hover{
+
+    background:#8e6d35;
+
+}
+
+
+/* CONTINUE */
+
+.continue{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:20px;
+
+    color:#777;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+}
+
+
+.continue:hover{
+
+    color:var(--gold);
+
+}
+
+
+/* =========================
+   SECURE
+========================= */
+
+.secure{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+
+    color:#888;
+
+    font-size:12px;
+
+}
+
+
+/* =========================
+   EMPTY CART
+========================= */
+
+.empty{
+
+    display:none;
+
+    text-align:center;
+
+    padding:100px 20px;
+
+}
+
+
+.empty-icon{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+    color:#c8b89a;
+
+}
+
+
+.empty h2{
+
+    font-family:Georgia,serif;
+
+    font-size:32px;
+
+    margin-bottom:15px;
+
+}
+
+
+.empty p{
+
+    color:#888;
+
+    margin-bottom:25px;
+
+}
+
+
+.shop-btn{
+
+    padding:14px 30px;
+
+    background:var(--gold);
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    padding:60px;
+
+    text-align:center;
+
+    background:#eee7dc;
+
+    border-top:1px solid var(--border);
+
+}
+
+
+.footer-logo{
+
+    font-family:Georgia,serif;
+
+    font-size:28px;
+
+    letter-spacing:5px;
+
+    color:var(--brown);
+
+    margin-bottom:15px;
+
+}
+
+
+footer p{
+
+    color:#81796f;
+
+    font-size:13px;
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+
+        display:none;
+
+    }
+
+    .cart-section{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary{
+
+        position:static;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .navbar{
+
+        padding:0 20px;
+
+    }
+
+    .cart-section{
+
+        padding:50px 5%;
+
+    }
+
+    .cart-item{
+
+        grid-template-columns:80px 1fr;
+
+    }
+
+    .cart-image{
+
+        width:80px;
+
+        height:100px;
+
+    }
+
+    .item-total{
+
+        grid-column:2;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+    <div class="logo">
+        ÉLÉVÉ
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="shop.html">
+            SHOP
+        </a>
+
+        <a href="wishlist.html">
+            WISHLIST
+        </a>
+
+        <a href="cart.html">
+            CART
+        </a>
+
+    </nav>
+
+
+    <div class="nav-icons">
+
+        <button
+        class="icon"
+        onclick="goWishlist()">
+
+            ♡
+
+        </button>
+
+
+        <button
+        class="icon">
+
+            🛒
+
+        </button>
+
+    </div>
+
+
+</header>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<section class="header">
+
+    <small>
+        YOUR SHOPPING BAG
+    </small>
+
+    <h1>
+        Shopping Cart
+    </h1>
+
+    <p>
+        Review your selected pieces before checkout.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     CART
+========================= -->
+
+<section class="cart-section">
+
+
+    <!-- CART ITEMS -->
+
+    <div
+    class="cart-items"
+    id="cartItems">
+
+
+        <div class="cart-title">
+
+            Your Items
+
+        </div>
+
+
+    </div>
+
+
+    <!-- EMPTY CART -->
+
+    <div
+    class="empty"
+    id="emptyCart">
+
+        <div class="empty-icon">
+
+            🛍
+
+        </div>
+
+        <h2>
+
+            Your Cart is Empty
+
+        </h2>
+
+        <p>
+
+            Add something beautiful to your cart.
+
+        </p>
+
+        <button
+        class="shop-btn"
+        onclick="goShop()">
+
+            CONTINUE SHOPPING
+
+        </button>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div
+    class="summary"
+    id="summary">
+
+
+        <h2>
+            Order Summary
+        </h2>
+
+
+        <div class="summary-row">
+
+            <span>
+                Subtotal
+            </span>
+
+            <span id="subtotal">
+                ₹0
+            </span>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                Discount
+            </span>
+
+            <span id="discount">
+                - ₹0
+            </span>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                Delivery
+            </span>
+
+            <span id="delivery">
+                ₹99
+            </span>
+
+        </div>
+
+
+        <!-- COUPON -->
+
+        <div class="coupon">
+
+            <input
+            type="text"
+            id="coupon"
+            placeholder="Coupon code">
+
+            <button onclick="applyCoupon()">
+
+                APPLY
+
+            </button>
+
+        </div>
+
+
+        <div class="summary-row total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="total">
+                ₹0
+            </span>
+
+        </div>
+
+
+        <button
+        class="checkout"
+        onclick="checkout()">
+
+            PROCEED TO CHECKOUT →
+
+        </button>
+
+
+        <a
+        href="shop.html"
+        class="continue">
+
+            ← Continue Shopping
+
+        </a>
+
+
+        <div class="secure">
+
+            🔒 Secure & Encrypted Payment
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    <div class="footer-logo">
+
+        ÉLÉVÉ
+
+    </div>
+
+
+    <p>
+
+        Luxury Fashion • Timeless Elegance
+
+    </p>
+
+
+    <br>
+
+
+    <p>
+
+        © 2026 ÉLÉVÉ. All Rights Reserved.
+
+    </p>
+
+
+</footer>
+
+
+<script>
+
+/* =========================
+   CART DATA
+========================= */
+
+let cart = [
+
+{
+    name:"Silk Evening Dress",
+    category:"Women",
+    price:2999,
+    quantity:1,
+    image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae"
+},
+
+{
+    name:"Premium Black Blazer",
+    category:"Men",
+    price:3999,
+    quantity:1,
+    image:"https://images.unsplash.com/photo-1507679799987-c73779587ccf"
+},
+
+{
+    name:"Luxury Handbag",
+    category:"Bags",
+    price:3999,
+    quantity:1,
+    image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3"
+}
+
+];
+
+
+let couponDiscount = 0;
+
+
+/* =========================
+   DISPLAY CART
+========================= */
+
+function displayCart(){
+
+    const container =
+    document.getElementById("cartItems");
+
+    const empty =
+    document.getElementById("emptyCart");
+
+    const summary =
+    document.getElementById("summary");
+
+
+    if(cart.length===0){
+
+        container.style.display="none";
+
+        summary.style.display="none";
+
+        empty.style.display="block";
+
+        return;
+
+    }
+
+
+    container.style.display="block";
+
+    summary.style.display="block";
+
+    empty.style.display="none";
+
+
+    container.innerHTML = `
+
+        <div class="cart-title">
+
+            Your Items (${cart.length})
+
+        </div>
+
+        ${
+            cart.map((item,index)=>`
+
+            <div class="cart-item">
+
+
+                <img
+                class="cart-image"
+                src="${item.image}"
+                alt="${item.name}">
+
+
+                <div class="item-info">
+
+
+                    <div class="item-category">
+
+                        ${item.category}
+
+                    </div>
+
+
+                    <h3>
+
+                        ${item.name}
+
+                    </h3>
+
+
+                    <div class="item-price">
+
+                        ₹${item.price}
+
+                    </div>
+
+
+                    <div class="quantity">
+
+
+                        <button
+                        onclick="decrease(${index})">
+
+                            −
+
+                        </button>
+
+
+                        <span>
+
+                            ${item.quantity}
+
+                        </span>
+
+
+                        <button
+                        onclick="increase(${index})">
+
+                            +
+
+                        </button>
+
+
+                    </div>
+
+
+                    <button
+                    class="remove"
+                    onclick="removeItem(${index})">
+
+                        Remove
+
+                    </button>
+
+
+                </div>
+
+
+                <div class="item-total">
+
+                    ₹${item.price * item.quantity}
+
+                </div>
+
+
+            </div>
+
+            `).join("")
+        }
+
+    `;
+
+
+    calculateTotal();
+
+}
+
+
+/* =========================
+   INCREASE
+========================= */
+
+function increase(index){
+
+    cart[index].quantity++;
+
+    displayCart();
+
+}
+
+
+/* =========================
+   DECREASE
+========================= */
+
+function decrease(index){
+
+    if(cart[index].quantity>1){
+
+        cart[index].quantity--;
+
+    }
+
+    else{
+
+        cart.splice(index,1);
+
+    }
+
+    displayCart();
+
+}
+
+
+/* =========================
+   REMOVE
+========================= */
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    displayCart();
+
+}
+
+
+/* =========================
+   TOTAL
+========================= */
+
+function calculateTotal(){
+
+    let subtotal=0;
+
+
+    cart.forEach(item=>{
+
+        subtotal +=
+        item.price * item.quantity;
+
+    });
+
+
+    let delivery =
+    subtotal >= 999
+    ? 0
+    : 99;
+
+
+    let total =
+    subtotal -
+    couponDiscount +
+    delivery;
+
+
+    document
+    .getElementById("subtotal")
+    .innerText="₹"+subtotal;
+
+
+    document
+    .getElementById("discount")
+    .innerText=
+    "- ₹"+couponDiscount;
+
+
+    document
+    .getElementById("delivery")
+    .innerText=
+    delivery===0
+    ? "FREE"
+    : "₹"+delivery;
+
+
+    document
+    .getElementById("total")
+    .innerText=
+    "₹"+total;
+
+}
+
+
+/* =========================
+   COUPON
+========================= */
+
+function applyCoupon(){
+
+    const code =
+    document
+    .getElementById("coupon")
+    .value
+    .toUpperCase();
+
+
+    if(code==="ELEVE10"){
+
+        let subtotal=0;
+
+
+        cart.forEach(item=>{
+
+            subtotal +=
+            item.price *
+            item.quantity;
+
+        });
+
+
+        couponDiscount =
+        Math.round(subtotal*0.10);
+
+
+        alert(
+            "🎉 10% discount applied!"
+        );
+
+    }
+
+    else{
+
+        couponDiscount=0;
+
+        alert(
+            "Invalid coupon code."
+        );
+
+    }
+
+
+    calculateTotal();
+
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function checkout(){
+
+    if(cart.length===0){
+
+        alert(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+    window.location.href=
+    "address.html";
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function goShop(){
+
+    window.location.href=
+    "shop.html";
+
+}
+
+
+function goWishlist(){
+
+    window.location.href=
+    "wishlist.html";
+
+}
+
+
+/* =========================
+   INITIAL LOAD
+========================= */
+
+displayCart();
+
+</script>
+
+
+</body>
+
+</html>

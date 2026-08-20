@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ÉLÉVÉ | Luxury Fashion</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#faf8f3;
+    color:#292621;
+    font-family:Arial,sans-serif;
+}
+
+
+/* =========================
+   COLORS
+========================= */
+
+:root{
+
+    --cream:#faf8f3;
+
+    --white:#ffffff;
+
+    --gold:#b8924b;
+
+    --gold-light:#d8bd7a;
+
+    --brown:#6b5541;
+
+    --text:#292621;
+
+    --gray:#77716a;
+
+    --border:#e8e1d5;
+
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    height:80px;
+
+    padding:0 7%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    background:rgba(250,248,243,.94);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+/* LOGO */
+
+.logo{
+
+    font-family:Georgia,serif;
+
+    font-size:28px;
+
+    letter-spacing:6px;
+
+    color:var(--brown);
+
+}
+
+
+/* NAV LINKS */
+
+.nav-links{
+
+    display:flex;
+
+    gap:32px;
+
+}
+
+.nav-links a{
+
+    color:#4d4842;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    letter-spacing:1.5px;
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:var(--gold);
+
+}
+
+
+/* NAV ICONS */
+
+.nav-icons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.icon{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    color:#403a34;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.icon:hover{
+
+    color:var(--gold);
+
+    border-color:var(--gold);
+
+    transform:translateY(-2px);
+
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    min-height:calc(100vh - 80px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    position:relative;
+
+    background:
+
+    linear-gradient(
+        rgba(255,255,255,.20),
+        rgba(250,248,243,.65)
+    ),
+
+    url("https://images.unsplash.com/photo-1496747611176-843222e1e57c")
+    center/cover;
+
+}
+
+
+/* HERO CONTENT */
+
+.hero-content{
+
+    max-width:850px;
+
+    padding:30px;
+
+}
+
+
+/* SMALL TITLE */
+
+.hero-small{
+
+    color:var(--gold);
+
+    font-size:12px;
+
+    letter-spacing:6px;
+
+    margin-bottom:25px;
+
+}
+
+
+/* TITLE */
+
+.hero h1{
+
+    font-family:Georgia,serif;
+
+    font-size:clamp(
+        60px,
+        10vw,
+        120px
+    );
+
+    letter-spacing:12px;
+
+    color:#332d27;
+
+    margin-bottom:25px;
+
+}
+
+
+/* DESCRIPTION */
+
+.hero p{
+
+    max-width:600px;
+
+    margin:auto;
+
+    color:#625c55;
+
+    line-height:1.9;
+
+    font-size:17px;
+
+    margin-bottom:35px;
+
+}
+
+
+/* BUTTON */
+
+.shop-btn{
+
+    padding:16px 40px;
+
+    background:#b8924b;
+
+    color:white;
+
+    border:none;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.shop-btn:hover{
+
+    background:#8e6d35;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 10px 25px rgba(184,146,75,.25);
+
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+
+    padding:110px 10%;
+
+    text-align:center;
+
+    background:#fffdf9;
+
+}
+
+
+.about small{
+
+    color:var(--gold);
+
+    letter-spacing:5px;
+
+    font-size:11px;
+
+}
+
+
+.about h2{
+
+    font-family:Georgia,serif;
+
+    font-size:44px;
+
+    font-weight:500;
+
+    color:#342e28;
+
+    margin:20px 0;
+
+}
+
+
+.about p{
+
+    max-width:680px;
+
+    margin:auto;
+
+    color:var(--gray);
+
+    line-height:1.9;
+
+}
+
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:25px;
+
+    padding:80px 8%;
+
+    background:#f6f1e8;
+
+}
+
+
+.feature{
+
+    padding:45px 30px;
+
+    text-align:center;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    transition:.4s;
+
+}
+
+
+.feature:hover{
+
+    transform:translateY(-8px);
+
+    border-color:var(--gold-light);
+
+    box-shadow:
+    0 15px 35px rgba(90,70,40,.08);
+
+}
+
+
+.feature-icon{
+
+    font-size:32px;
+
+    color:var(--gold);
+
+    margin-bottom:20px;
+
+}
+
+
+.feature h3{
+
+    font-family:Georgia,serif;
+
+    font-size:22px;
+
+    color:#3b342d;
+
+    margin-bottom:12px;
+
+}
+
+
+.feature p{
+
+    color:#827b73;
+
+    line-height:1.7;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    padding:60px 8%;
+
+    text-align:center;
+
+    background:#eee7dc;
+
+    border-top:1px solid var(--border);
+
+}
+
+
+.footer-logo{
+
+    font-family:Georgia,serif;
+
+    font-size:30px;
+
+    letter-spacing:5px;
+
+    color:var(--brown);
+
+    margin-bottom:15px;
+
+}
+
+
+footer p{
+
+    color:#81796f;
+
+    font-size:13px;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    .navbar{
+
+        padding:0 20px;
+
+    }
+
+    .nav-links{
+
+        display:none;
+
+    }
+
+    .hero{
+
+        min-height:90vh;
+
+    }
+
+    .hero h1{
+
+        font-size:60px;
+
+        letter-spacing:6px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+    .features{
+
+        grid-template-columns:1fr;
+
+        padding:60px 6%;
+
+    }
+
+    .about h2{
+
+        font-size:35px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+    <div class="logo">
+
+        ÉLÉVÉ
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="shop.html">
+            SHOP
+        </a>
+
+        <a href="#">
+            COLLECTIONS
+        </a>
+
+        <a href="#">
+            ABOUT
+        </a>
+
+    </nav>
+
+
+    <div class="nav-icons">
+
+
+        <button
+        class="icon"
+        onclick="showSearch()">
+
+            🔍
+
+        </button>
+
+
+        <button
+        class="icon"
+        onclick="showWishlist()">
+
+            ♡
+
+        </button>
+
+
+        <button
+        class="icon"
+        onclick="showCart()">
+
+            🛍
+
+        </button>
+
+
+    </div>
+
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-small">
+
+            THE NEW STANDARD OF LUXURY
+
+        </div>
+
+
+        <h1>
+
+            ÉLÉVÉ
+
+        </h1>
+
+
+        <p>
+
+            Discover timeless fashion created
+            for those who appreciate elegance,
+            quality and individuality.
+
+        </p>
+
+
+        <button
+        class="shop-btn"
+        onclick="goShop()">
+
+            EXPLORE COLLECTION
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about">
+
+
+    <small>
+
+        OUR PHILOSOPHY
+
+    </small>
+
+
+    <h2>
+
+        Elegance Without Compromise
+
+    </h2>
+
+
+    <p>
+
+        ÉLÉVÉ brings together refined fashion,
+        exceptional craftsmanship and modern
+        elegance. Every collection is carefully
+        selected for those who believe that
+        style is more than appearance.
+
+    </p>
+
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="features">
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            ✦
+        </div>
+
+        <h3>
+            Curated Luxury
+        </h3>
+
+        <p>
+            Handpicked pieces created
+            for sophisticated tastes.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            ♢
+        </div>
+
+        <h3>
+            Premium Quality
+        </h3>
+
+        <p>
+            Exceptional materials and
+            timeless craftsmanship.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            ✧
+        </div>
+
+        <h3>
+            Signature Style
+        </h3>
+
+        <p>
+            Designed to make every
+            moment unforgettable.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    <div class="footer-logo">
+
+        ÉLÉVÉ
+
+    </div>
+
+
+    <p>
+
+        Luxury Fashion • Timeless Elegance
+
+    </p>
+
+
+    <br>
+
+
+    <p>
+
+        © 2026 ÉLÉVÉ. All Rights Reserved.
+
+    </p>
+
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+function goShop(){
+
+    window.location.href="shop.html";
+
+}
+
+
+function showSearch(){
+
+    alert("Search page will be created soon.");
+
+}
+
+
+function showWishlist(){
+
+    alert("Wishlist page will be created soon.");
+
+}
+
+
+function showCart(){
+
+    alert("Cart page will be created soon.");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

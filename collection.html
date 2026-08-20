@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ÉLÉVÉ | Collections</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#faf8f3;
+    color:#292621;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --gold:#b8924b;
+    --brown:#6b5541;
+    --border:#e5ddd0;
+    --gray:#77716a;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    height:80px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#faf8f3;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:28px;
+    letter-spacing:6px;
+    color:var(--brown);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#4d4842;
+    font-size:13px;
+    letter-spacing:1.5px;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:450px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 20px;
+
+    background:
+    linear-gradient(
+        rgba(45,35,25,.35),
+        rgba(45,35,25,.35)
+    ),
+    url("https://images.unsplash.com/photo-1445205170230-053b83016050")
+    center/cover;
+}
+
+.hero-content{
+    color:white;
+    max-width:700px;
+}
+
+.hero small{
+    letter-spacing:6px;
+    font-size:11px;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:60px;
+    font-weight:400;
+    margin:20px 0;
+}
+
+.hero p{
+    line-height:1.7;
+    font-size:15px;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.collections{
+    padding:80px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title small{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:11px;
+}
+
+.section-title h2{
+    font-family:Georgia,serif;
+    font-size:42px;
+    font-weight:500;
+    margin:15px 0;
+}
+
+.section-title p{
+    color:var(--gray);
+}
+
+
+/* =========================
+   COLLECTION GRID
+========================= */
+
+.collection-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(4,1fr);
+    gap:22px;
+}
+
+
+/* CARD */
+
+.collection{
+    height:420px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.collection img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.collection:hover img{
+    transform:scale(1.08);
+}
+
+
+/* OVERLAY */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:30px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        transparent 35%,
+        rgba(0,0,0,.72)
+    );
+}
+
+.overlay small{
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:8px;
+}
+
+.overlay h3{
+    font-family:Georgia,serif;
+    font-size:28px;
+    font-weight:400;
+}
+
+.overlay span{
+    margin-top:12px;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+
+/* =========================
+   FEATURED COLLECTION
+========================= */
+
+.featured{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.feature{
+    height:400px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.feature img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.feature:hover img{
+    transform:scale(1.06);
+}
+
+.feature-content{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    background:rgba(0,0,0,.25);
+}
+
+.feature-content h3{
+    font-family:Georgia,serif;
+    font-size:38px;
+    font-weight:400;
+}
+
+.feature-content p{
+    margin:12px 0 20px;
+}
+
+.explore{
+    padding:12px 25px;
+    background:white;
+    color:#292621;
+    border:none;
+    cursor:pointer;
+}
+
+.explore:hover{
+    background:var(--gold);
+    color:white;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:40px;
+    padding:60px;
+    text-align:center;
+    background:#eee7dc;
+    border-top:1px solid var(--border);
+}
+
+.footer-logo{
+    font-family:Georgia,serif;
+    font-size:28px;
+    letter-spacing:5px;
+    color:var(--brown);
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#81796f;
+    font-size:13px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:1000px){
+
+    .collection-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .collection-grid{
+        grid-template-columns:1fr;
+    }
+
+    .featured{
+        grid-template-columns:1fr;
+    }
+
+    .collection{
+        height:380px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        ÉLÉVÉ
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="collections.html">
+            COLLECTIONS
+        </a>
+
+        <a href="shop.html">
+            SHOP
+        </a>
+
+        <a href="wishlist.html">
+            WISHLIST
+        </a>
+
+        <a href="cart.html">
+            CART
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <small>
+            ÉLÉVÉ COLLECTIONS
+        </small>
+
+        <h1>
+            Curated Elegance
+        </h1>
+
+        <p>
+            Discover timeless pieces designed
+            for every expression of luxury.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     COLLECTIONS
+========================= -->
+
+<section class="collections">
+
+
+    <div class="section-title">
+
+        <small>
+            EXPLORE
+        </small>
+
+        <h2>
+            Our Collections
+        </h2>
+
+        <p>
+            Find your signature style.
+        </p>
+
+    </div>
+
+
+    <div class="collection-grid">
+
+
+        <!-- WOMEN -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Women')">
+
+            <img
+            src="https://images.unsplash.com/photo-1496747611176-843222e1e57c">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 01
+                </small>
+
+                <h3>
+                    Women
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEN -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Men')">
+
+            <img
+            src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 02
+                </small>
+
+                <h3>
+                    Men
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- BAGS -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Bags')">
+
+            <img
+            src="https://images.unsplash.com/photo-1584917865442-de89df76afd3">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 03
+                </small>
+
+                <h3>
+                    Bags
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SHOES -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Shoes')">
+
+            <img
+            src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 04
+                </small>
+
+                <h3>
+                    Shoes
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- WATCH -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Watches')">
+
+            <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 05
+                </small>
+
+                <h3>
+                    Watches
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- JEWELLERY -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Jewellery')">
+
+            <img
+            src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 06
+                </small>
+
+                <h3>
+                    Jewellery
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEW ARRIVALS -->
+
+        <div
+        class="collection"
+        onclick="openCollection('New Arrivals')">
+
+            <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 07
+                </small>
+
+                <h3>
+                    New Arrivals
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- BEST SELLERS -->
+
+        <div
+        class="collection"
+        onclick="openCollection('Best Sellers')">
+
+            <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8">
+
+            <div class="overlay">
+
+                <small>
+                    COLLECTION 08
+                </small>
+
+                <h3>
+                    Best Sellers
+                </h3>
+
+                <span>
+                    EXPLORE →
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================
+         FEATURED
+    ====================== -->
+
+    <div class="featured">
+
+
+        <div
+        class="feature"
+        onclick="openCollection('New Arrivals')">
+
+            <img
+            src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc">
+
+            <div class="feature-content">
+
+                <h3>
+                    New Season
+                </h3>
+
+                <p>
+                    Discover the latest arrivals.
+                </p>
+
+                <button class="explore">
+                    EXPLORE COLLECTION
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+        class="feature"
+        onclick="openCollection('Best Sellers')">
+
+            <img
+            src="https://images.unsplash.com/photo-1445205170230-053b83016050">
+
+            <div class="feature-content">
+
+                <h3>
+                    Signature Edit
+                </h3>
+
+                <p>
+                    Our most-loved pieces.
+                </p>
+
+                <button class="explore">
+                    SHOP BEST SELLERS
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        ÉLÉVÉ
+    </div>
+
+    <p>
+        Luxury Fashion • Timeless Elegance
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 ÉLÉVÉ. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   OPEN COLLECTION
+========================= */
+
+function openCollection(category){
+
+    localStorage.setItem(
+        "selectedCategory",
+        category
+    );
+
+    window.location.href =
+        "shop.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
